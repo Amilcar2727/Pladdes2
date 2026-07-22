@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- PAQUETES BÁSICOS Y CODIFICACIÓN ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath}  % Soporte para caracteres matemáticos y comando \text
+\usepackage{mathptmx} % Fuente Times New Roman-like
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% --- DISEÑO Y ESPACIADO ---
+\usepackage{setspace}
+\onehalfspacing % Interlineado 1.5
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.5em}
+
+% --- COLORES CORPORATIVOS ---
+\usepackage{xcolor}
+\definecolor{primaryblue}{RGB}{0, 43, 73}     % Azul UNSAAC Oscuro
+\definecolor{secondaryblue}{RGB}{28, 87, 124} % Azul Secundario
+\definecolor{accentblue}{RGB}{70, 130, 180}   % Celeste Acero
+\definecolor{charcoal}{RGB}{33, 37, 41}       % Cuerpo de texto
+\definecolor{lightgray}{RGB}{240, 244, 248}   % Fondo de tablas
+\definecolor{alertred}{RGB}{194, 59, 34}      % Alerta de riesgos
+
+% --- TABLAS ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% --- ENCABEZADOS Y PIES DE PÁGINA ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{secondaryblue}{\small Plan de Desarrollo - Sistema de Trámites Optimizado}}
+\fancyhead[R]{\textcolor{secondaryblue}{\small Facultad de Educación - UNSAAC}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\addtolength{\headheight}{2pt}
+
+% --- DIAGRAMAS Y GRÁFICOS (TIKZ) ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+
+% --- HIPERVÍNCULOS Y METADATOS ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    filecolor=secondaryblue,      
+    urlcolor=accentblue,
+    citecolor=primaryblue,
+    pdftitle={Plan de Desarrollo - Sistema de Trámites Documentarios Optimizado},
+    pdfauthor={Amilcar, Cesar, Daniela, Fidel},
+    pdfsubject={Optimización de Trámites Administrativos - Facultad de Educación - UNSAAC},
+    pdfkeywords={LaTeX, UNSAAC, Trámites, Pladdes, Educación}
+}
+
+% --- CONFIGURACIÓN DE TÍTULOS ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\color{primaryblue}\normalfont\Large\bfseries}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\color{secondaryblue}\normalfont\large\bfseries}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\color{charcoal}\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{1em}{}
+
+% --- DOCUMENTO ---
+\begin{document}
+
+% =========================================================================
+% PORTADA
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \setstretch{1.15}
+    
+    % Encabezado de la Universidad
+    {\scshape\LARGE\bfseries\textcolor{primaryblue}{Universidad Nacional de San Antonio Abad del Cusco}} \\
+    \vspace{0.4cm}
+    {\large\textcolor{secondaryblue}{\bfseries FACULTAD DE EDUCACIÓN Y CIENCIAS DE LA COMUNICACIÓN}} \\
+    \vspace{0.2cm}
+    {\large Escuela Profesional de Educación} \\
+    
+    \vspace{1.0cm}
+    
+    % Logo Vectorial de la Universidad (TikZ)
+    \begin{tikzpicture}[scale=1.2]
+        % Shield Outer
+        \draw[line width=2pt, primaryblue] (0,1.5) -- (1.2,1.5) to[out=0,in=90] (2.2,0.2) to[out=270,in=0] (0,-1.8) to[out=180,in=270] (-2.2,0.2) to[out=90,in=180] (-1.2,1.5) -- cycle;
+        % Shield Inner
+        \draw[line width=0.8pt, secondaryblue] (-2.0,0.2) to[out=90,in=180] (-1.1,1.35) -- (1.1,1.35) to[out=0,in=90] (2.0,0.2) to[out=270,in=0] (0,-1.65) to[out=180,in=270] (-2.0,0.2);
+        
+        % Sun (Inti) representation in the middle
+        \node[circle, draw, fill=yellow!40, minimum size=1.0cm, yellow!60!orange, line width=1.5pt] (sun) at (0,-0.1) {};
+        \foreach \angle in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330}
+            \draw[line width=1.2pt, yellow!60!orange] (sun) -- (\angle:0.85);
+            
+        % Book at the bottom
+        \draw[fill=white, draw=primaryblue, line width=1pt] (-0.8,-0.9) -- (-0.1,-0.7) -- (-0.1,-1.2) -- (-0.8,-1.4) -- cycle;
+        \draw[fill=white, draw=primaryblue, line width=1pt] (0.8,-0.9) -- (0.1,-0.7) -- (0.1,-1.2) -- (0.8,-1.4) -- cycle;
+        
+        % Text Inside
+        \node at (0, 0.9) {\fontsize{6}{7}\selectfont\sffamily\bfseries\textcolor{primaryblue}{ACADEMIA}};
+        \node at (0, 0.6) {\fontsize{6}{7}\selectfont\sffamily\bfseries\textcolor{primaryblue}{CUZCO}};
+    \end{tikzpicture}
+    
+    \vspace{1.0cm}
+    
+    % Título del Proyecto
+    {\fontsize{18}{22}\selectfont\bfseries\textcolor{primaryblue}{PLAN DE DESARROLLO DE SOFTWARE}}\\
+    \vspace{0.3cm}
+    {\Large\bfseries\textcolor{secondaryblue}{Sistema de Trámites Documentarios Optimizado}}\\
+    \vspace{0.2cm}
+    {\large\textcolor{charcoal}{Caso de Estudio: Reducción de Cuellos de Botella en la Facultad de Educación}}
+    
+    \vspace{1.5cm}
+    
+    % Integrantes del Equipo
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \textbf{Equipo de Proyecto:}\\[0.2cm]
+        \begin{tabular}{l l}
+            \textbf{Amilcar} & Developer - Backend \& Integraciones \\
+            \textbf{Cesar} & Scrum Master - Frontend \& UX/UI \\
+            \textbf{Daniela} & Product Owner - QA, DevOps \& Documentación \\
+            \textbf{Fidel} & Developer - Backend \& Base de Datos
+        \end{tabular}
+    \end{minipage}
+    
+    \vfill
+    
+    % Información de Versión e Institución
+    {\large\textcolor{primaryblue}{\textbf{Versión 1.0}}}\\
+    \vspace{0.1cm}
+    {\small Cusco, Perú -- Julio del 2026}
+    
+\end{titlepage}
+
+\newpage
+
+% =========================================================================
+% TABLA DE CONTENIDOS
+% =========================================================================
+\addtocontents{toc}{\protect\thispagestyle{fancy}}
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+
+% =========================================================================
+% SECCIÓN 1: RESUMEN EJECUTIVO
+% =========================================================================
+\section{Resumen Ejecutivo}
+\label{sec:resumen_ejecutivo}
+
+El presente plan de desarrollo detalla la propuesta técnica, metodológica y operativa para la implementación de un \textbf{Sistema de Trámites Documentarios Optimizado} diseñado a la medida de la Facultad de Educación de la Universidad Nacional de San Antonio Abad del Cusco (UNSAAC). El objetivo primordial del proyecto es la superación de las ineficiencias críticas del actual sistema administrativo institucional (Pladdes), el cual impone tiempos de espera prolongados a la comunidad estudiantil.
+
+\subsection{El Problema en Breve}
+El sistema Pladdes actual opera bajo un esquema secuencial rígido que somete a la totalidad de los estudiantes a validaciones redundantes que no les corresponden. Específicamente, en trámites como la expedición de la \emph{Constancia de Estudiante Regular}, todo alumno es bloqueado a la espera de una verificación manual de deudas en el sistema de biblioteca, a pesar de que el 90\% de la población estudiantil de la facultad jamás ha utilizado el servicio de préstamo físico ni tiene deudas pendientes.
+
+\subsection{La Solución Propuesta}
+Se propone un sistema de trámites optimizado que actúe de manera inteligente e integrada con los repositorios de datos institucionales. El sistema implementará un \textbf{Motor de Reglas y Filtrado Asíncrono} que descartará automáticamente de la cadena de validación manual a aquellos alumnos que cumplan con criterios predefinidos de exención (por ejemplo, registros limpios sin préstamos históricos en el Sistema de Gestión de Biblioteca). Esto permitirá una tramitación automática e inmediata para la gran mayoría de los casos.
+
+\subsection{Beneficios Clave}
+\begin{itemize}
+    \item \textbf{Reducción del tiempo de ciclo:} El trámite promedio se reducirá de los 30 minutos actuales (dependientes de la cola de firma administrativa) a menos de 10 minutos para los casos automatizables.
+    \item \textbf{Sincronización en tiempo real:} Integración con las bases de datos académicas y de biblioteca para reflejar el estado real del estudiante de forma instantánea.
+    \item \textbf{Alivio de carga administrativa:} Reducción del 80\% en el volumen de expedientes físicos y digitales que los funcionarios de la facultad deben visar de forma manual.
+\end{itemize}
+
+\subsection{Inversión Temporal}
+El desarrollo del proyecto está estructurado en un horizonte temporal de \textbf{8 a 9 semanas}, abarcando desde la fase preliminar de levantamiento de interfaces hasta el despliegue final y la capacitación de los funcionarios en la Facultad de Educación.
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 2: DESCRIPCIÓN DEL PROBLEMA
+% =========================================================================
+\section{Descripción del Problema}
+\label{sec:descripcion_problema}
+
+\subsection{Situación Actual en Pladdes}
+El sistema Pladdes de la UNSAAC es una plataforma monolítica centralizada que atiende las necesidades de todas las dependencias académicas y administrativas de la universidad. Aunque centraliza los registros, su arquitectura interna adolece de una fuerte rigidez procesal. El sistema procesa los expedientes mediante flujos estrictamente secuenciales (\emph{workflows} rígidos), donde cada etapa depende de una acción explícita por parte de un operador humano o de una consulta en lote ejecutada de manera síncrona. 
+
+Esta naturaleza centralizada impide que las facultades, con realidades estudiantiles y operativas marcadamente distintas, configuren reglas específicas para acelerar sus propios procesos. Así, un trámite de la Facultad de Educación debe someterse a los mismos tiempos de espera y requisitos de firma que el de facultades con mayor volumen de material físico en custodia.
+
+\subsection{Puntos de Dolor Identificados}
+\begin{enumerate}
+    \item \textbf{Validación Secuencial Síncrona:} Si un paso intermedio en la cadena de aprobación no se resuelve, el expediente queda bloqueado de forma indefinida, sin posibilidad de pre-procesamiento de las etapas posteriores.
+    \item \textbf{Falta de Integración de Datos Activa:} Pladdes no lee en tiempo real los cambios de estado en las bases de datos secundarias (como el registro de deudores de biblioteca o la base de datos de pagos de caja banco). Las actualizaciones de saldo o estado de deudor se realizan mediante cargas por lotes en horas de la noche, lo que causa inconsistencias temporales durante la jornada diaria.
+    \item \textbf{Interfaz de Usuario Compleja:} La consola administrativa presenta pantallas saturadas con decenas de campos obligatorios que dificultan la labor del personal administrativo, aumentando la tasa de error en las aprobaciones.
+\end{enumerate}
+
+\subsection{Estudio de Caso: Constancia de No Deudor de Biblioteca}
+Para ilustrar la ineficiencia del esquema actual, el equipo analizó una muestra estadística del comportamiento del flujo de trámites de estudiantes en la Facultad de Educación. El cuello de botella principal ocurre debido al requisito obligatorio de obtener la visa de ``No Deudor de Biblioteca''. Los datos muestrales indican la siguiente distribución para un grupo estándar de 100 estudiantes que inician el trámite de Constancia de Estudiante Regular:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estadística de Uso y Deudas de Biblioteca en la Facultad de Educación}
+    \label{tab:estadistica_biblioteca}
+    \begin{tabularx}{\textwidth}{|X|c|c|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Categoría de Estudiante}} & \textbf{\textcolor{white}{Cantidad}} & \textbf{\textcolor{white}{Porcentaje de Impacto}} \\ \hline
+        Estudiantes que nunca han solicitado libros físicos de la biblioteca & 90 & 90\% \\ \hline
+        Estudiantes activos en biblioteca sin deudas pendientes & 7 & 7\% \\ \hline
+        Estudiantes activos en biblioteca con libros pendientes (deudores) & 3 & 3\% \\ \hline
+        \textbf{Total Muestreado} & \textbf{100} & \textbf{100\%} \\ \hline
+    \end{tabularx}
+\end{table}
+
+A pesar de que el \textbf{90\%} de los estudiantes jamás ha generado un riesgo de deuda y el \textbf{7\%} se encuentra al día, el sistema Pladdes obliga a que el 100\% del grupo espere a que un operador de la biblioteca central de la UNSAAC revise y valide manualmente su registro de historial de préstamos. Esto retiene trámites innecesariamente por lapsos de 24 a 48 horas para estudiantes cuya validación es en realidad trivial.
+
+\subsection{Impacto en los Estudiantes y la Facultad}
+El impacto estudiantil se traduce en la pérdida de oportunidades laborales y académicas externas debido a la demora en la obtención de documentos de matrícula vigentes. A nivel de la facultad, se genera un congestionamiento crónico en las oficinas de atención, donde el personal administrativo debe responder por retrasos de sistemas externos que no controlan, deteriorando el clima institucional.
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 3: SOLUCIÓN PROPUESTA
+% =========================================================================
+\section{Solución Propuesta}
+\label{sec:solucion_propuesta}
+
+\subsection{Visión General del Sistema}
+El nuevo sistema será concebido como una plataforma modular, web y ligera, diseñada bajo el principio de \textbf{Bypass de Aprobación Condicional (BAC)}. A diferencia de Pladdes, este software interactuará dinámicamente con los sistemas de información de la universidad para realizar una pre-clasificación del alumno al momento de registrar el trámite. Si el estudiante se encuentra libre de préstamos activos (datos extraídos vía API del sistema de biblioteca), el sistema omitirá el paso de validación manual en biblioteca, marcándolo automáticamente como ``Aprobado'' y redirigiendo el trámite al siguiente eslabón.
+
+\subsection{Objetivos del Proyecto}
+\begin{itemize}
+    \item \textbf{Objetivo 1:} Diseñar y desplegar una plataforma ágil de trámites documentarios para la Facultad de Educación en un plazo no mayor a 9 semanas.
+    \item \textbf{Objetivo 2:} Automatizar el descarte de validaciones de biblioteca para el 90\% de los solicitantes exentos de deudas.
+    \item \textbf{Objetivo 3:} Integrar sistemas externos (Biblioteca y Académico) mediante APIs seguras con tiempos de respuesta menores a 500 ms.
+    \item \textbf{Objetivo 4:} Implementar una interfaz amigable e intuitiva basada en principios de diseño centrado en el usuario (UX/UI).
+\end{itemize}
+
+\subsection{Alcance del Producto Mínimo Viable (MVP)}
+Para el desarrollo del MVP se priorizará un trámite de alto volumen: la \textbf{Constancia de Estudiante Regular}. El alcance incluye:
+\begin{enumerate}
+    \item \textbf{Módulo del Estudiante:} Inicio de sesión mediante credenciales institucionales, selección del trámite, y visor de estado en tiempo real.
+    \item \textbf{Motor de Reglas (Backend):} Consulta automática a las APIs del Sistema de Gestión de Biblioteca (SGB) y del Sistema de Gestión Académica (SGA).
+    \item \textbf{Módulo del Administrador:} Consola simplificada para el personal de la facultad donde solo se listan los trámites que efectivamente requieren validación manual (por ejemplo, el 3\% de deudores reales o casos especiales de inconsistencia de datos).
+\end{enumerate}
+
+\subsection{Beneficios Esperados}
+\begin{itemize}
+    \item \textbf{Tiempo de Respuesta:} Descenso del tiempo medio de emisión de documentos de 48 horas hábiles a menos de 10 minutos (en régimen automatizado).
+    \item \textbf{Productividad Administrativa:} Liberación del 80\% del tiempo de los encargados de biblioteca y secretaría académica, quienes ya no verterán esfuerzos en aprobar a alumnos regulares sin novedades.
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 4: PLAN DE TRABAJO / CRONOGRAMA
+% =========================================================================
+\section{Plan de Trabajo y Cronograma}
+\label{sec:plan_trabajo}
+
+El proyecto se desarrollará a lo largo de un ciclo ágil estructurado en 5 fases secuenciales con hitos de entrega claramente definidos.
+
+\subsection{Fases del Proyecto y Entregables}
+En la Tabla~\ref{tab:fases_proyecto} se detallan las fases operativas, su duración estimada y los entregables correspondientes a cada periodo.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fases, Duración y Entregables del Cronograma de Desarrollo}
+    \label{tab:fases_proyecto}
+    \begin{tabularx}{\textwidth}{|l|c|X|X|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Fase}} & \textbf{\textcolor{white}{Duración}} & \textbf{\textcolor{white}{Actividades Clave}} & \textbf{\textcolor{white}{Entregables Clave}} \\ \hline
+        \textbf{1. Descubrimiento} & 2.0 sem. & Levantamiento de reglas de negocio, negociación de endpoints con OTI UNSAAC. & Especificación de Requisitos de Software (SRS) y Contratos API. \\ \hline
+        \textbf{2. Diseño} & 1.5 sem. & Diseño de base de datos, prototipado de alta fidelidad Figma, diagramas de arquitectura. & Prototipos interactivos y Esquema Relacional de Base de Datos. \\ \hline
+        \textbf{3. Desarrollo} & 3.5 sem. & Codificación del Backend en Node.js, Frontend en React, integración de API de terceros. & Código fuente modular, base de datos desplegada y rutas de API listas. \\ \hline
+        \textbf{4. Testing} & 1.0 sem. & Pruebas unitarias, de integración, de rendimiento y validación de seguridad de datos. & Matriz de pruebas ejecutadas, reporte de bugs resueltos. \\ \hline
+        \textbf{5. Despliegue} & 1.0 sem. & Instalación en la infraestructura de la UNSAAC, capacitación de personal y marcha blanca. & Manual de Usuario, Plan de Contingencia y Sistema en producción. \\ \hline
+        \textbf{Total} & \textbf{9.0 sem.} & \multicolumn{2}{l|}{\textbf{Cronograma integrado de desarrollo}} \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Diagrama Gantt de Ejecución}
+La visualización temporal de las fases del proyecto se presenta a continuación en la Figura~\ref{fig:gantt_chart}, modelada mediante componentes vectoriales de planificación.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.9,
+        bar/.style={rectangle, draw=primaryblue, fill=primaryblue!20, minimum height=0.6cm, anchor=west, rounded corners=2pt, line width=1pt},
+        bar_active/.style={rectangle, draw=secondaryblue, fill=secondaryblue!15, minimum height=0.6cm, anchor=west, rounded corners=2pt, line width=1pt},
+        gridline/.style={dashed, gray!40, thin}
+    ]
+        % Eje de Semanas (Cabecera)
+        \draw[line width=1pt, primaryblue] (0,0) -- (10.5,0);
+        \foreach \x in {1,2,...,9} {
+            \draw[gridline] (\x*1.1,0.2) -- (\x*1.1,-5.5);
+            \node at (\x*1.1 - 0.55, 0.3) {\small Sem \x};
+        }
+        
+        % Fase 1
+        \node[anchor=east] at (-0.2, -0.8) {\bfseries\small 1. Descubrimiento};
+        \node[bar] at (0, -0.8) [minimum width=2.2cm] {};
+        
+        % Fase 2
+        \node[anchor=east] at (-0.2, -1.8) {\bfseries\small 2. Diseño};
+        \node[bar] at (2.2, -1.8) [minimum width=1.65cm] {};
+        
+        % Fase 3
+        \node[anchor=east] at (-0.2, -2.8) {\bfseries\small 3. Desarrollo};
+        \node[bar] at (3.85, -2.8) [minimum width=3.85cm] {};
+        
+        % Fase 4
+        \node[anchor=east] at (-0.2, -3.8) {\bfseries\small 4. Testing};
+        \node[bar] at (7.7, -3.8) [minimum width=1.1cm] {};
+        
+        % Fase 5
+        \node[anchor=east] at (-0.2, -4.8) {\bfseries\small 5. Despliegue};
+        \node[bar] at (8.8, -4.8) [minimum width=1.1cm] {};
+        
+        % Hito de Inicio
+        \draw[draw=alertred, fill=alertred, line width=1pt] (0, -5.3) circle (0.1) node[right=0.1cm] {\small Kick-off};
+        
+        % Hito de Cierre
+        \draw[draw=alertred, fill=alertred, line width=1pt] (9.9, -5.3) circle (0.1) node[left=0.15cm] {\small Producción (V1.0)};
+        
+    \end{tikzpicture}
+    \caption{Cronograma Gantt de Ejecución del Proyecto (Semanas 1 a 9)}
+    \label{fig:gantt_chart}
+\end{figure}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 5: REQUERIMIENTOS TÉCNICOS Y DEPENDENCIAS
+% =========================================================================
+\section{Requerimientos Técnicos y Dependencias}
+\label{sec:requerimientos_tecnicos}
+
+\subsection{Stack Tecnológico Propuesto}
+Para garantizar la escalabilidad, el mantenimiento futuro y la alineación con los estándares modernos de desarrollo web, se ha seleccionado un stack tecnológico robusto y open-source:
+\begin{itemize}
+    \item \textbf{Frontend:} \emph{React 18} y \emph{TypeScript} utilizando estilos CSS personalizados en conjunto con componentes ligeros. Esta combinación asegura una interfaz responsiva, compatible con navegadores de escritorio y dispositivos móviles de gama baja/media comúnmente utilizados por los estudiantes.
+    \item \textbf{Backend:} \emph{Node.js} con el framework \emph{Express}. Esta tecnología permite gestionar de manera ágil los procesos de red asíncronos y consultas en paralelo hacia los sistemas externos.
+    \item \textbf{Base de Datos:} \emph{PostgreSQL} en su versión 15+. Se utilizará para el almacenamiento de sesiones, logs de auditoría y para la caché temporal de consultas de estado, evitando sobrecargar de consultas repetidas a los servidores centrales de la OTI.
+\end{itemize}
+
+\subsection{Dependencias de Datos e Integración}
+La viabilidad técnica del sistema depende directamente de la habilitación de canales de comunicación bidireccional con los servidores centrales de la UNSAAC, administrados por la Oficina de Tecnología de la Información (OTI). En la Tabla~\ref{tab:dependencias_api} se detallan las interfaces requeridas:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Matriz de Interfaces de Programación de Aplicaciones (APIs) Requeridas}
+    \label{tab:dependencias_api}
+    \begin{tabularx}{\textwidth}{|l|X|l|l|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Sistema Destino}} & \textbf{\textcolor{white}{Propósito de la Consulta}} & \textbf{\textcolor{white}{Tipo}} & \textbf{\textcolor{white}{Estado de Acceso}} \\ \hline
+        \textbf{API Pladdes} & Validación de pago de tasas de trámite. & REST/JSON & A Confirmar con OTI \\ \hline
+        \textbf{API Biblioteca} & Estado de deuda del estudiante y préstamos pendientes. & REST/JSON & A Confirmar con OTI \\ \hline
+        \textbf{API Académica (SGA)} & Validación de matrícula vigente en la Fac. de Educación. & REST/JSON & A Confirmar con OTI \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Diagrama de Arquitectura de Integración}
+El flujo de comunicación e intercambio de información entre los clientes móviles/web, el servidor de la aplicación y los servicios de la OTI se ilustra en la Figura~\ref{fig:arquitectura_sistema}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, draw=primaryblue, fill=lightgray, minimum width=2.5cm, minimum height=1.2cm, text width=2.3cm, align=center, font=\small\bfseries, rounded corners=3pt, line width=1pt},
+        cloud/.style={ellipse, draw=secondaryblue, fill=secondaryblue!10, minimum width=2.5cm, minimum height=1.2cm, text width=2.2cm, align=center, font=\small\bfseries, line width=1.0pt},
+        db/.style={cylinder, shape border rotate=90, draw=primaryblue, fill=lightgray, minimum width=1.5cm, minimum height=1.2cm, text width=1.3cm, align=center, font=\small\bfseries, line width=1.0pt},
+        arrow/.style={-{Stealth[scale=1.0]}, line width=1.2pt, draw=primaryblue}
+    ]
+        % Nodos de Capas
+        \node (client) [box] {Frontend\\(React App)};
+        \node (backend) [box, right=2.0cm of client] {Backend\\(Node.js API)};
+        \node (db_local) [db, below=1.2cm of backend] {PostgreSQL\\Local};
+        
+        \node (oti_cloud) [cloud, right=2.0cm of backend] {Servicios OTI\\UNSAAC};
+        
+        % Flujos
+        \draw[arrow] (client.east) -- (backend.west) node[midway, above] {\scriptsize HTTPS};
+        \draw[arrow] (backend.west) -- (client.east); % Bidireccional
+        
+        \draw[arrow] (backend.south) -- (db_local.north) node[midway, right] {\scriptsize SQL};
+        \draw[arrow] (db_local.north) -- (backend.south);
+        
+        \draw[arrow] (backend.east) -- (oti_cloud.west) node[midway, above] {\scriptsize REST API};
+        \draw[arrow] (oti_cloud.west) -- (backend.east);
+        
+        % Etiquetas de frontera
+        \draw[dashed, gray!80, line width=0.8pt] ($(client.west)-(0.5,1.2)$) rectangle ($(db_local.east)+(0.8,1.2)$);
+        \node[text=secondaryblue] at (-0.5,-3.0) {\scriptsize\bfseries Zona de Aplicación - Facultad de Educación};
+        
+    \end{tikzpicture}
+    \caption{Arquitectura de Cajas y Flujo de Integración de Datos}
+    \label{fig:arquitectura_sistema}
+\end{figure}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 6: EQUIPO Y ROLES
+% =========================================================================
+\section{Equipo y Roles}
+\label{sec:equipo_roles}
+
+El equipo ejecutor está compuesto por cuatro especialistas con funciones orientadas a maximizar la velocidad de entrega y la calidad del MVP.
+
+\subsection{Matriz de Miembros, Roles y Responsabilidades}
+A continuación, se detalla la distribución de funciones operativas en la Tabla~\ref{tab:roles_equipo}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Organigrama Operativo del Equipo de Desarrollo}
+    \label{tab:roles_equipo}
+    \begin{tabularx}{\textwidth}{|l|l|X|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Nombre}} & \textbf{\textcolor{white}{Rol Principal}} & \textbf{\textcolor{white}{Responsabilidades Específicas}} \\ \hline
+        \textbf{Cesar} & Scrum Master / Frontend / UX & \begin{itemize}
+            \item Facilitación de ceremonias ágiles (sprints).
+            \item Diseño de prototipos UX y maquetación interactiva en React.
+            \item Asegurar la accesibilidad y velocidad de la interfaz estudiantil.
+        \end{itemize} \\ \hline
+        \textbf{Amilcar} & Backend Developer & \begin{itemize}
+            \item Desarrollo de lógica de negocio en Node.js.
+            \item Programación de llamadas de red y consumo de APIs de la OTI.
+            \item Gestión de la lógica del motor de reglas del bypass (BAC).
+        \end{itemize} \\ \hline
+        \textbf{Fidel} & Database / Backend Developer & \begin{itemize}
+            \item Diseño y optimización del esquema PostgreSQL.
+            \item Programación de queries de concurrencia y mecanismos de caché.
+            \item Soporte en el desarrollo de APIs REST internas.
+        \end{itemize} \\ \hline
+        \textbf{Daniela} & Product Owner / QA / DevOps & \begin{itemize}
+            \item Gestión de backlog de requerimientos.
+            \item Automatización de pruebas de integración y despliegue (CI/CD).
+            \item Elaboración de manuales técnicos y coordinación de la marcha blanca.
+        \end{itemize} \\ \hline
+    \end{tabularx}
+\end{table}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 7: RIESGOS Y MITIGACIÓN
+% =========================================================================
+\section{Riesgos y Mitigación}
+\label{sec:riesgos_mitigacion}
+
+El desarrollo del sistema enfrenta diversos desafíos de integración técnica y de adopción organizativa. En la Tabla~\ref{tab:matriz_riesgos} se presenta la matriz de contingencia diseñada para prever tales escenarios.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Matriz de Identificación, Evaluación y Mitigación de Riesgos}
+    \label{tab:matriz_riesgos}
+    \begin{tabularx}{\textwidth}{|X|c|c|X|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Riesgo Identificado}} & \textbf{\textcolor{white}{Prob.}} & \textbf{\textcolor{white}{Impacto}} & \textbf{\textcolor{white}{Estrategia de Mitigación}} \\ \hline
+        \textbf{R1. Acceso limitado o nulo a APIs OTI.} Las dependencias de biblioteca o Pladdes no exponen endpoints funcionales. & Alto & Crítico & Construir un mock (simulador) de datos en base a CSVs históricos exportados de biblioteca. Mantener el software preparado para switch de integración. \\ \hline
+        \textbf{R2. Cambios de requerimientos administrativos.} La Facultad solicita nuevas reglas de negocio durante el desarrollo. & Medio & Medio & Riguroso control de cambios mediante el Product Owner (Daniela). Definición estricta de alcance del MVP y exclusión de variables complejas. \\ \hline
+        \textbf{R3. Resistencia del personal administrativo.} Los operadores tradicionales evitan el uso de la nueva consola web. & Medio & Alto & Talleres interactivos de capacitación en la fase 5. Demostración cuantitativa de reducción de horas de digitación manual. \\ \hline
+        \textbf{R4. Scope Creep.} Desviaciones del plan original incorporando excesivas funciones no planeadas. & Bajo & Alto & Priorización estricta mediante Scrum Master (Cesar) usando tableros Kanban, cortando tareas no esenciales para la constancia de regular. \\ \hline
+    \end{tabularx}
+\end{table}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 8: INVERSIÓN DE RECURSOS
+% =========================================================================
+\section{Inversión de Recursos}
+\label{sec:inversion_recursos}
+
+El proyecto contempla una estructura de costos basada principalmente en capital humano de desarrollo, sumado a recursos mínimos de infraestructura tecnológica para el despliegue del MVP.
+
+\subsection{Esfuerzo del Equipo (Horas-Persona)}
+Se estima un promedio de 15 horas semanales por miembro de equipo de desarrollo durante las 9 semanas de duración total del proyecto.
+\begin{itemize}
+    \item \textbf{Cesar (Scrum/UI):} $15 \text{ hrs/sem} \times 9 \text{ sem} = 135 \text{ horas}$.
+    \item \textbf{Amilcar (Backend):} $15 \text{ hrs/sem} \times 9 \text{ sem} = 135 \text{ horas}$.
+    \item \textbf{Fidel (BD/Backend):} $15 \text{ hrs/sem} \times 9 \text{ sem} = 135 \text{ horas}$.
+    \item \textbf{Daniela (PO/QA/DevOps):} $15 \text{ hrs/sem} \times 9 \text{ sem} = 135 \text{ horas}$.
+    \item \textbf{Total Esfuerzo de Desarrollo:} \textbf{540 horas-persona}.
+\end{itemize}
+
+\subsection{Recursos Tecnológicos e Infraestructura}
+Para optimizar costos durante las primeras fases de desarrollo y testeo, se utilizarán recursos open-source y entornos locales. La infraestructura final será transferida a los servidores internos de la UNSAAC, eliminando costos de licenciamiento comercial:
+\begin{itemize}
+    \item \textbf{Base de Datos y Entornos:} PostgreSQL 15, Node.js v20 (Gratuitos, Open Source).
+    \item \textbf{Servidor Staging (Pruebas del cliente):} Instancia básica cloud (ej. Render o AWS Free Tier) para validación de la Facultad. Costo mensual proyectado: \$0 USD (dentro de capa gratuita).
+    \item \textbf{Servidor de Producción:} Infraestructura existente de la UNSAAC. Se coordinará con la OTI la asignación de un contenedor Docker o servidor virtual ligero (1 CPU, 2 GB RAM, 20 GB almacenamiento SSD).
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 9: MÉTRICAS DE ÉXITO
+% =========================================================================
+\section{Métricas de Éxito (KPIs)}
+\label{sec:metricas_exito}
+
+Con la finalidad de comprobar cuantitativamente que la solución propuesta supera las ineficiencias del sistema Pladdes tradicional, se evaluará el comportamiento del sistema mediante los siguientes indicadores de desempeño:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Key Performance Indicators (KPIs) de Optimización Administrativa}
+    \label{tab:kpis}
+    \begin{tabularx}{\textwidth}{|l|X|l|l|}
+        \hline
+        \rowcolor{primaryblue}
+        \textbf{\textcolor{white}{Métrica}} & \textbf{\textcolor{white}{Descripción}} & \textbf{\textcolor{white}{Línea Base}} & \textbf{\textcolor{white}{Meta}} \\ \hline
+        \textbf{Tiempo de Ciclo (Lead Time)} & Tiempo promedio transcurrido desde el inicio de solicitud hasta la entrega digital. & 24 a 48 hrs & Menos de 10 min (casos automáticos) \\ \hline
+        \textbf{Tasa de Automatización} & Porcentaje de trámites aprobados sin intervención manual alguna de la biblioteca. & 0\% (Pladdes) & Mayor al 85\% \\ \hline
+        \textbf{Satisfacción Estudiantil} & Nivel de aprobación del servicio medido mediante encuestas rápidas de 1 a 5 estrellas. & 2.1 (Pladdes) & Mayor a 4.2 estrellas \\ \hline
+        \textbf{Reducción de Carga de Soporte} & Cantidad de reclamos presenciales por demoras de trámites en secretaría de la Facultad. & 50 semanales & Menos de 5 semanales \\ \hline
+    \end{tabularx}
+\end{table}
+
+Las mediciones se realizarán directamente mediante el módulo de auditoría de la base de datos PostgreSQL, el cual registrará de manera transparente marcas de tiempo de creación, marcas de procesamiento de API y marcas de finalización de trámite.
+
+\newpage
+
+% =========================================================================
+% SECCIÓN 10: PRÓXIMOS PASOS INMEDIATOS
+% =========================================================================
+\section{Próximos Pasos Inmediatos}
+\label{sec:proximos_pasos}
+
+Una vez aprobado este plan de desarrollo por el Decanato de la Facultad de Educación de la UNSAAC, el cronograma dará inicio bajo el siguiente itinerario de ejecución para las primeras dos semanas:
+
+\begin{enumerate}
+    \item \textbf{Reunión de Kick-Off Formal (Día 1):} Alineación interna del equipo, estructuración del tablero Kanban y creación de repositorios de código.
+    \item \textbf{Gestión de Accesos ante OTI (Día 2 al 5):} Presentación de oficio solicitando las credenciales de prueba para la lectura del Sistema de Biblioteca y Académico.
+    \item \textbf{Especificación de Contratos de API (Día 6 al 10):} Si OTI dilata el acceso, el equipo definirá las interfaces usando mocks dinámicos para que el desarrollo del frontend (Cesar) y backend (Amilcar, Fidel) no se detengan.
+    \item \textbf{Primera Entrega de Control (Fin de Semana 2):} Demostración del flujo inicial de interfaz (maqueta estática) con el primer sprint finalizado.
+\end{enumerate}
+
+\newpage
+
+% =========================================================================
+% APÉNDICES
+% =========================================================================
+\appendix
+\section{Apéndice: Cuestionario Técnico para la OTI de la UNSAAC}
+\label{sec:apendice_oti}
+
+Para facilitar la coordinación técnica y acelerar la Fase 1 del proyecto, se ha preparado el siguiente cuestionario estructurado que el equipo remitirá a los ingenieros de soporte del área de sistemas central:
+
+\subsection{Preguntas sobre Protocolos de Acceso a Base de Datos y APIs}
+\begin{enumerate}
+    \item \textbf{¿Qué formato de intercambio de datos está estandarizado en la OTI?} ¿Cuentan con endpoints de API REST JSON para la consulta de matrícula y deudas de biblioteca, o se deberá realizar una consulta directa en modo solo lectura a réplicas de bases de datos centralizadas?
+    \item \textbf{¿Cuál es el protocolo de seguridad exigido para el consumo de estos endpoints?} ¿Uso de tokens portadores (Bearer JWT), credenciales por API-Key básicas a nivel de red, o autenticación basada en protocolo OAuth2?
+    \item \textbf{¿Existe un ambiente de desarrollo (sandbox o sandbox database)?} ¿Las pruebas iniciales se pueden realizar en una base de datos con registros anonimizados?
+    \item \textbf{¿Cuáles son los rangos de latencia aceptables y el límite de peticiones (Rate Limit)?} ¿Tienen políticas activas de rate-limiting que debamos contemplar en el diseño del middleware del backend?
+    \item \textbf{¿Cuáles son las políticas de red interna?} ¿El servidor web de la Facultad de Educación requiere una IP estática interna configurada en la Whitelist del firewall institucional para el consumo de datos sensibles?
+\end{enumerate}
+
+\end{document}

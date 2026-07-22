@@ -1,0 +1,34 @@
+\babel@toc {spanish}{}\relax 
+\thispagestyle {fancy}
+\contentsline {section}{\numberline {1}Resumen Ejecutivo}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}El Problema en Breve}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}La Solución Propuesta}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Beneficios Clave}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Inversión Temporal}{4}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Descripción del Problema}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Situación Actual en Pladdes}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Puntos de Dolor Identificados}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Estudio de Caso: Constancia de No Deudor de Biblioteca}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Impacto en los Estudiantes y la Facultad}{6}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Solución Propuesta}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Visión General del Sistema}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Objetivos del Proyecto}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Alcance del Producto Mínimo Viable (MVP)}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Beneficios Esperados}{7}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Plan de Trabajo y Cronograma}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Fases del Proyecto y Entregables}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Diagrama Gantt de Ejecución}{9}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Requerimientos Técnicos y Dependencias}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Stack Tecnológico Propuesto}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Dependencias de Datos e Integración}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Diagrama de Arquitectura de Integración}{11}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Equipo y Roles}{12}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Matriz de Miembros, Roles y Responsabilidades}{12}{subsection.6.1}%
+\contentsline {section}{\numberline {7}Riesgos y Mitigación}{13}{section.7}%
+\contentsline {section}{\numberline {8}Inversión de Recursos}{14}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Esfuerzo del Equipo (Horas-Persona)}{14}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Recursos Tecnológicos e Infraestructura}{14}{subsection.8.2}%
+\contentsline {section}{\numberline {9}Métricas de Éxito (KPIs)}{15}{section.9}%
+\contentsline {section}{\numberline {10}Próximos Pasos Inmediatos}{17}{section.10}%
+\contentsline {section}{\numberline {A}Apéndice: Cuestionario Técnico para la OTI de la UNSAAC}{18}{appendix.Alph1}%
+\contentsline {subsection}{\numberline {A.1}Preguntas sobre Protocolos de Acceso a Base de Datos y APIs}{18}{subsection.Alph1.1}%
